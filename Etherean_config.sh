@@ -311,6 +311,7 @@ sudo apt update && sudo apt upgrade -y
 
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 echo "Everything is ready for your Linux system! <3"
+echo "if there's a bug, send a feedback on github:straykitty78"
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 
 read -p "Do you want to reboot your PC now to apply all changes? (y/n): " ribu
