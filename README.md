@@ -1,9 +1,9 @@
-# 🚀 Etherean OS - Configuration Wizards
+# 🚀 Etherean - Configuration Wizards
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Open Source](https://img.shields.io/badge/Open-Source-green.svg)](https://opensource.org/)
 
-The mission of **Etherean OS** is to break down the barriers of entry to the Linux world, eliminating terminal intimidation and hours spent on tedious post-installation setups. This repository contains the official interactive configuration scripts designed to transform a clean Linux installation into a fully featured, secure, and sleek system with just a single command.
+The mission of **Etherean** is to break down the barriers of entry to the Linux world, eliminating terminal intimidation and hours spent on tedious post-installation setups. This repository contains the official interactive configuration scripts designed to transform a clean Linux installation into a fully featured, secure, and sleek system with just a single command.
 
 This project is born from the intersection of Operating System development (OS Dev), automation, and **Cybersecurity** studies.
 
@@ -12,7 +12,7 @@ This project is born from the intersection of Operating System development (OS D
 ## 🌟 Project Philosophy
 Many users abandon Linux because they are intimidated by the command line or overwhelmed by the complexity of configuring graphics drivers, setting up firewalls, or enabling 32-bit architectures for gaming.
 
-**Etherean OS** solves this problem by automating the entire post-installation workflow through interactive `.sh` scripts that ask the user simple Yes/No questions. 
+**Etherean** solves this problem by automating the entire post-installation workflow through interactive `.sh` scripts that ask the user simple Yes/No questions. 
 
 The project is **100% Open Source** (GPL v3 License) to guarantee complete transparency, security, and code auditability by the community.
 
@@ -42,7 +42,12 @@ The project is currently expanding to cover the three major families of the Linu
 ## 🚀 How to Run the Script (Debian/Mint/Ubuntu)
 
 Open the terminal on your fresh installation and run these simple commands:
-
-### 1. Clone the repository
 ```bash
-git clone 
+git clone https://github.com/micky1028/DebianForEveryone-DFE-.git
+
+cd DebianForEveryone-DFE-
+
+chmod +x Etherean_config.sh
+
+./Etherean_config.sh 
+
