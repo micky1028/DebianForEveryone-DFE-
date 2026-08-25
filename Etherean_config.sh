@@ -33,20 +33,11 @@ fi
 
 echo "Detected System: ID=$OS_ID, Target Codename for Repositories=$VERSION_CODENAME"
 
-read -p "Wanna install flatpak? (y/n): " scegli
 
-case "$scegli" in
-    [yY])
-        echo "oki doki. . . "
-        sudo apt install flatpak gnome-software-plugin-flatpak -y
-        echo "Adding Flathub..."
-        flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-        ;;
-    *)
-        echo "I already know you'll end up needing it anyway"
-        ;;
-esac
-
+ echo "oki doki. . . "
+sudo apt install flatpak gnome-software-plugin-flatpak -y
+echo "Adding Flathub..."
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 read -p "Which browser do you want?? [brave/firefox/vivaldi/chromium/none]: " browser
 
 case "$browser" in
@@ -83,6 +74,23 @@ case "$browser" in
         echo "oki doki no browser"
         ;;
 esac
+sudo apt update
+sudo apt install build-essential cmake git
+sudo apt install libsfml-dev libopencv-dev
+mkdir build && cd build
+cmake ..
+cmake --build .
+sudo apt install python3-pip python3-venv
+pip3 install -r requirements.txt --break-system-packages
+pip install conan
+mkdir build && cd build
+conan install .. --output-folder=. --build=missing
+pip3 install conan --break-system-packages
+if [ -f "requirements.txt" ]; then pip3 install -r requirements.txt --break-system-packages; fi
+
+echo "Ambiente C++/Python configurato."
+
+
 
 read -p "Do you want to install LibreOffice (English version)? [y/n]: " lboffice
 
@@ -148,44 +156,6 @@ case "$bazzy" in
         echo "oki doki no bauh"
         ;;
 esac
-   
-read -p "Do you want to install GPU/CPU Graphic Drivers? [y/n]: " gputesta
-
-case "$gputesta" in
-    [yY])
-        echo "Detecting hardware for graphics..."
-        
-        if lshw -C display 2>/dev/null | grep -iq nvidia || lspci | grep -iq nvidia; then
-            echo "NVIDIA GPU detected. Installing official drivers..."
-            if [ "$OS_ID" = "debian" ]; then
-                sudo apt -y install nvidia-driver firmware-misc-nonfree
-            else
-                sudo apt -y install nvidia-driver-535 firmware-misc-nonfree || sudo apt -y install nvidia-driver firmware-misc-nonfree
-            fi
-        fi
-
-        if lshw -C display 2>/dev/null | grep -iq amd || lspci | grep -iq "vga.*amd"; then
-            echo "AMD GPU detected. Installing open-source drivers and Vulkan..."
-            if [ "$OS_ID" = "debian" ]; then
-                sudo apt -y install firmware-amd-graphics mesa-vulkan-drivers libgl1-mesa-dri libglx-mesa0 libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386
-            else
-                sudo apt -y install mesa-vulkan-drivers libgl1-mesa-dri libglx-mesa0 libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386
-            fi
-        fi
-
-        if lshw -C display 2>/dev/null | grep -iq intel || lspci | grep -iq "vga.*intel"; then
-            echo "Intel GPU detected. Installing drivers and hardware acceleration..."
-            if [ "$OS_ID" = "debian" ]; then
-                sudo apt -y install intel-media-va-driver-non-free mesa-vulkan-drivers libgl1-mesa-dri libglx-mesa0 libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386
-            else
-                sudo apt -y install intel-media-va-driver mesa-vulkan-drivers libgl1-mesa-dri libglx-mesa0 libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386
-            fi
-        fi
-        ;;
-    *)
-        echo "Skipping GPU drivers check"
-        ;;
-esac
 
 read -p "Do you want to install Universal Peripherals Drivers (Wi-Fi, Bluetooth, Audio)? [y/n]: " periph
 
@@ -239,61 +209,34 @@ read -p "Wanna install gaming apps? [y/n]: " game
 
 case "$game" in
     [yY])
-        echo "Installing gaming setup..."
+        echo "Installing Steam and Gaming Packages..."
+        
+        export DEBIAN_FRONTEND=noninteractive
 
-        echo "Enabling 32-bit architecture..."
+        
         sudo dpkg --add-architecture i386
-
-        echo "Installing prerequisite tools (wget, gnupg2)..."
-        sudo apt update
-        sudo apt install -y wget gnupg2 software-properties-common curl
-
-        echo "Setting up WineHQ and Lutris keys based on OS detection..."
-        sudo mkdir -p /etc/apt/keyrings
+        sudo apt-get update -y
+        sudo apt-get install -y steam
         
-        sudo wget -O /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key
+       
+        flatpak install flathub org.sober.sober -y
+        flatpak install flathub com.usebottles.bottles -y
+        flatpak install flathub com.heroicgameslauncher.heroic -y
+        flatpak install flathub net.lutris.Lutris -y
+        flatpak install flathub com.discordapp.Discord -y
+        flatpak install flathub org.teamspeak.TeamSpeak -y
+        flatpak install flathub org.bmlteam.modrinth-app -y   
+        flatpak install flathub com.obsproject.Studio -y      
+        flatpak install flathub org.shadps4.shadPS4 -y        
+
         
-        if [ "$OS_ID" = "debian" ]; then
-            echo "deb [signed-by=/etc/apt/keyrings/winehq-archive.key] https://dl.winehq.org/wine-builds/debian bookworm main" | sudo tee /etc/apt/sources.list.d/winehq.list
-            sudo wget -q -O - https://download.opensuse.org/repositories/home:/strycore/Debian_12/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/lutris.gpg
-            echo "deb [signed-by=/etc/apt/keyrings/lutris.gpg] https://download.opensuse.org/repositories/home:/strycore/Debian_12/ ./" | sudo tee /etc/apt/sources.list.d/lutris.list
-        else
-            echo "deb [signed-by=/etc/apt/keyrings/winehq-archive.key] https://dl.winehq.org/wine-builds/ubuntu/ $VERSION_CODENAME main" | sudo tee /etc/apt/sources.list.d/winehq.list
-            sudo add-apt-repository ppa:lutris-team/lutris -y
-        fi
-        
-        echo "Updating package lists with new keys..."
-        sudo apt update
-        
-        echo "Installing Steam, WineHQ Staging & Lutris..."
-        if [ "$OS_ID" = "debian" ]; then
-            sudo apt -y install steam-installer libgl1-mesa-dri:i386 libgl1:i386
-        else
-            sudo apt -y install steam libgl1-mesa-dri:i386 libgl1:i386
-        fi
-        sudo apt -y install --install-recommends winehq-staging lutris
+        sudo mkdir -pm755 /etc/apt/keyrings
+        sudo wget -O /etc/apt/keyrings/winehq-archive.key https://winehq.org
+        sudo wget -NP /etc/apt/sources.list.d/ "https://winehq.org{VERSION_CODENAME}/winehq-${VERSION_CODENAME}.sources" || \
+        sudo wget -NP /etc/apt/sources.list.d/ https://winehq.org
 
-        echo "Installing Heroic Launcher..."
-        HEROIC_URL=$(curl -s https://api.github.com/repos/Heroic-Games-Launcher/HeroicGamesLauncher/releases/latest | grep "browser_download_url.*amd64.deb" | cut -d '"' -f 4)
-        wget -q --show-progress -O heroic.deb "$HEROIC_URL"
-        sudo apt -y install ./heroic.deb && rm -f heroic.deb
-
-        echo "Installing Discord..."
-        wget -q --show-progress -O discord.deb "https://discord.com/api/download?platform=linux&format=deb"
-        sudo apt -y install ./discord.deb && rm -f discord.deb
-
-        echo "Installing Protontricks and ProtonUp-Qt..."
-        sudo apt -y install python3-pip python3-venv pipx
-        export PATH="$HOME/.local/bin:$PATH"
-        pipx ensurepath
-        pipx install protontricks
-
-        PROTONUP_URL=$(curl -s https://api.github.com/repos/DavidoTek/ProtonUp-Qt/releases/latest | grep "browser_download_url.*AppImage" | cut -d '"' -f 4 | head -n 1)
-        wget -q -O ProtonUp-Qt.AppImage "$PROTONUP_URL"
-        chmod +x ProtonUp-Qt.AppImage
-        mkdir -p ~/Applications
-        mv ProtonUp-Qt.AppImage ~/Applications/
-        ;;
+        sudo apt-get update -y
+        sudo apt-get install --install-recommends winehq-stable
     *)
         echo "no problem!!"
         ;;
