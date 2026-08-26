@@ -226,6 +226,7 @@ case "$game" in
 
         sudo apt-get update -y
         sudo apt-get install --install-recommends winehq-stable
+        ;;
       *)
         echo "no problem!!"
         ;;
