@@ -194,39 +194,6 @@ EOF
 
 sudo systemctl restart nftables
 
-read -p "Wanna install gaming apps? [y/n]: " game
-
-case "$game" in
-    [yY])
-        echo "Installing Steam and Gaming Packages..."
-        
-        export DEBIAN_FRONTEND=noninteractive
-        
-       
-        flatpak install flathub org.vinegarhq.Sober -y
-        flatpak install flathub com.usebottles.bottles -y
-        flatpak install flathub com.heroicgameslauncher.heroic -y
-        flatpak install flathub net.lutris.Lutris -y
-        flatpak install flathub com.discordapp.Discord -y
-        flatpak install flathub org.teamspeak.TeamSpeak -y
-        flatpak install flathub org.bmlteam.modrinth-app -y   
-        flatpak install flathub com.obsproject.Studio -y      
-        flatpak install flathub org.shadps4.shadPS4 -y        
-
-        
-        sudo mkdir -pm755 /etc/apt/keyrings
-        sudo wget -O /etc/apt/keyrings/winehq-archive.key https://winehq.org
-        sudo wget -NP /etc/apt/sources.list.d/ "https://winehq.org{VERSION_CODENAME}/winehq-${VERSION_CODENAME}.sources" || \
-        sudo wget -NP /etc/apt/sources.list.d/ https://winehq.org
-
-        sudo apt-get update -y
-        sudo apt-get install --install-recommends winehq-stable
-        ;;
-      *)
-        echo "no problem!!"
-        ;;
-esac
-
 echo "Step 8: Final system update and upgrade"
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 echo "Configuring official repositories and performing final updates..."
