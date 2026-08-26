@@ -203,7 +203,7 @@ case "$game" in
         export DEBIAN_FRONTEND=noninteractive
         
        
-        flatpak install flathub org.sober.sober -y
+        flatpak install flathub org.vinegarhq.sober -y
         flatpak install flathub com.usebottles.bottles -y
         flatpak install flathub com.heroicgameslauncher.heroic -y
         flatpak install flathub net.lutris.Lutris -y
