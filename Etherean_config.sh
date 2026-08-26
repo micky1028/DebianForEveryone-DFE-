@@ -78,17 +78,6 @@ sudo apt update
 sudo apt install build-essential cmake git
 sudo apt install libsfml-dev libopencv-dev
 mkdir build && cd build
-cmake ..
-cmake --build .
-sudo apt install python3-pip python3-venv
-pip3 install -r requirements.txt --break-system-packages
-pip install conan
-mkdir build && cd build
-conan install .. --output-folder=. --build=missing
-pip3 install conan --break-system-packages
-if [ -f "requirements.txt" ]; then pip3 install -r requirements.txt --break-system-packages; fi
-
-echo "Ambiente C++/Python configurato."
 
 
 
