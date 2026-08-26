@@ -201,12 +201,6 @@ case "$game" in
         echo "Installing Steam and Gaming Packages..."
         
         export DEBIAN_FRONTEND=noninteractive
-
-        
-        sudo dpkg --add-architecture i386
-        echo 'deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware' | sudo tee -a /etc/apt/sources.list   
-        sudo apt update
-        sudo apt install -y steam-installer steam-devices
         
        
         flatpak install flathub org.sober.sober -y
