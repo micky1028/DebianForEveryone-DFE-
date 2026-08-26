@@ -204,7 +204,7 @@ case "$game" in
 
         
         sudo dpkg --add-architecture i386
-        sudo echo 'deb http://deb.debian.org/debian bookworm main contrib' >> /etc/apt/sources.list
+        echo 'deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware' | sudo tee -a /etc/apt/sources.list   
         sudo apt update
         sudo apt install -y steam-installer steam-devices
         
