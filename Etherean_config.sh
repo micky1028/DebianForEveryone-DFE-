@@ -130,9 +130,9 @@ case "$terminal_rice" in
         echo "Installing Fish shell..."
         sudo apt update
         sudo apt install fish curl wget -y
-        fish_config theme choose "Base16 Default Dark"
-        fish_config theme save
-        set -U fish_greeting "to modify your fish shell do (fish_config)"
+        #fish_config theme choose "Base16 Default Dark"
+        #fish_config theme save
+        #set -U fish_greeting "to modify your fish shell do (fish_config)"
         
         echo "Installing Fastfetch..."
         if apt-cache show fastfetch &>/dev/null; then
