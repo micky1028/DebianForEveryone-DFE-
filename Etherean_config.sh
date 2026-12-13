@@ -5,16 +5,38 @@ set -e
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 echo "HALLO!!!! :DDDDDDDDDDDDDDDDDDDDDDDDD"
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+echo "This script will help you set up your Linux system with essential software and configurations."
+echo "Please ensure you have a stable internet connection and run this script with sudo privileges."
+echo "credits to: "
+echo -e "\e[36m"
+cat << 'EOF'
+  ██████  ████████ ██████   █████  ██    ██ ██   ██ ██ ████████ ████████ ██    ██ ███████  █████  
+ ██          ██    ██   ██ ██   ██  ██  ██  ██  ██  ██    ██       ██     ██  ██       ██ ██   ██ 
+  █████      ██    ██████  ███████   ████   █████   ██    ██       ██      ████       ██   █████  
+      ██     ██    ██   ██ ██   ██    ██    ██  ██  ██    ██       ██       ██       ██   ██   ██ 
+ ██████      ██    ██   ██ ██   ██    ██    ██   ██ ██    ██       ██       ██       ██    █████  
+EOF
+echo -e "\e[0m"
+echo "in 5 seconds the setup process will start. . ."
+sleep 5
+
+for i in 5 4 3 2 1; do
+    echo "$i..."
+    sleep 1
+done
+echo "Starting the setup process..."
 
 echo "Checking sudo permissions..."
+sleep 2
 if ! command -v sudo &> /dev/null; then
     echo "WARNING: 'sudo' is not installed!"
     echo "Log in as root with 'su -' and run: apt install sudo && usermod -aG sudo your_username"
     echo "Then restart your PC and run this script."
     exit 1
 fi
-
+echo -e "\e[1;33m"
 echo "Detecting Linux Distribution..."
+sleep 2
 OS_ID=$(grep -E '^ID=' /etc/os-release | cut -d= -f2 | tr -d '"')
 VERSION_CODENAME=$(grep -E '^VERSION_CODENAME=' /etc/os-release | cut -d= -f2 | tr -d '"')
 
@@ -30,14 +52,16 @@ if [ "$OS_ID" = "linuxmint" ]; then
         VERSION_CODENAME="jammy"
     fi
 fi
-
+echo -e "\e[1;31m"
 echo "Detected System: ID=$OS_ID, Target Codename for Repositories=$VERSION_CODENAME"
 
 
- echo "oki doki. . . "
+
 sudo apt install flatpak gnome-software-plugin-flatpak -y
 echo "Adding Flathub..."
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+echo -e "\e[1;34m"
+echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 read -p "Which browser do you want?? [brave/firefox/vivaldi/chromium/none]: " browser
 
 case "$browser" in
@@ -80,7 +104,8 @@ sudo apt install libsfml-dev libopencv-dev
 mkdir build && cd build
 
 
-
+echo -e "\e[1;35m"
+echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 read -p "Do you want to install LibreOffice (English version)? [y/n]: " lboffice
 
 case "$lboffice" in
@@ -93,7 +118,8 @@ case "$lboffice" in
         echo "oki doki no libreoffice"
         ;;
 esac
-
+echo -e "\e[1;32m"
+echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 read -p "Wanna make your terminal beautiful with Fish Shell and Fastfetch? [y/n]: " terminal_rice
 
 case "$terminal_rice" in
@@ -101,7 +127,10 @@ case "$terminal_rice" in
         echo "Installing Fish shell..."
         sudo apt update
         sudo apt install fish curl wget -y
-
+        fish_config theme choose "Base16 Default Dark"
+        fish_config theme save
+        set -U fish_greeting "to modify your fish shell do (fish_config)"
+        
         echo "Installing Fastfetch..."
         if apt-cache show fastfetch &>/dev/null; then
             sudo apt install fastfetch -y
@@ -130,6 +159,7 @@ EOF
         ;;
 esac
 
+echo -e "\e[1;33m"
 read -p "Wanna install Bauh App Manager? [y/n]: " bazzy
 
 case "$bazzy" in
@@ -146,6 +176,7 @@ case "$bazzy" in
         ;;
 esac
 
+echo -e "\e[1;34m"
 read -p "Do you want to install Universal Peripherals Drivers (Wi-Fi, Bluetooth, Audio)? [y/n]: " periph
 
 case "$periph" in
@@ -166,6 +197,7 @@ case "$periph" in
         ;;
 esac
 
+echo -e "\e[1;35m"
 echo "Setting up nftables Firewall..."
 sudo apt -y install nftables
 sudo systemctl enable --now nftables
@@ -203,10 +235,11 @@ if [ "$OS_ID" = "debian" ]; then
 fi
 
 sudo apt update && sudo apt upgrade -y
-
+echo -e "\e[1;35m"
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 echo "Everything is ready for your Linux system! <3"
 echo "if there's a bug, send a feedback on github:straykitty78"
+echo -e '\e]8;;https://github.com/micky1028\e\\click me (GitHub)\e]8;;\e\\'
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 
 read -p "Do you want to reboot your PC now to apply all changes? (y/n): " ribu
