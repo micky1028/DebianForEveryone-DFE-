@@ -2,14 +2,25 @@
 
 set -e
 
+echo "Checking sudo permissions..."
+sleep 2
+if ! command -v sudo &> /dev/null; then
+    echo "WARNING: 'sudo' is not installed!"
+    echo "Log in as root with 'su -' and run: apt install sudo && usermod -aG sudo your_username"
+    echo "Then restart your PC and run this script."
+    exit 1
+fi
+
+sudo apt install lolcat -y
+
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 echo "HALLO!!!! :DDDDDDDDDDDDDDDDDDDDDDDDD"
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 echo "This script will help you set up your Linux system with essential software and configurations."
 echo "Please ensure you have a stable internet connection and run this script with sudo privileges."
 echo "credits to: "
-echo -e "\e[36m"
-cat << 'EOF'
+
+cat << 'EOF' | lolcat
   ██████  ████████ ██████   █████  ██    ██ ██   ██ ██ ████████ ████████ ██    ██ ███████  █████  
  ██          ██    ██   ██ ██   ██  ██  ██  ██  ██  ██    ██       ██     ██  ██       ██ ██   ██ 
   █████      ██    ██████  ███████   ████   █████   ██    ██       ██      ████       ██   █████  
@@ -26,14 +37,6 @@ for i in 5 4 3 2 1; do
 done
 echo "Starting the setup process..."
 
-echo "Checking sudo permissions..."
-sleep 2
-if ! command -v sudo &> /dev/null; then
-    echo "WARNING: 'sudo' is not installed!"
-    echo "Log in as root with 'su -' and run: apt install sudo && usermod -aG sudo your_username"
-    echo "Then restart your PC and run this script."
-    exit 1
-fi
 echo -e "\e[1;33m"
 echo "Detecting Linux Distribution..."
 sleep 2
